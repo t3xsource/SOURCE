@@ -3,7 +3,10 @@
  * Used by the main process, the preload bridge and the renderer.
  */
 
-export type VerificationStatus = 'verified' | 'unverified' | 'flagged'
+export type VerificationStatus = 'verified' | 'unverified' | 'flagged' | 'source'
+
+/** The SOURCE repository lists itself under a status of its own. */
+export const SOURCE_REPO = 't3xsource/SOURCE'
 
 export type Platform = 'windows' | 'macos' | 'linux'
 

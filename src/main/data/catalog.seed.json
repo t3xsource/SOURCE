@@ -1654,6 +1654,22 @@
       "verification": "verified",
       "website": "https://www.kicad.org/",
       "distribution": { "kind": "official-website", "label": "Official download", "url": "https://www.kicad.org/download/" }
+    },
+    {
+      "fullName": "t3xsource/SOURCE",
+      "name": "SOURCE",
+      "developer": "t3xsource",
+      "tagline": "The catalogue you are looking at, listed inside itself.",
+      "description": "SOURCE is an open-source Windows software catalogue built as an Electron desktop app. It browses and streams real releases from GitHub, states provenance plainly, and keeps every download and preference on your own machine rather than on a server.",
+      "categories": ["development", "system-utilities"],
+      "tags": ["catalogue", "electron", "windows"],
+      "platforms": ["windows"],
+      "license": "MIT",
+      "official": true,
+      "verification": "source",
+      "website": "https://github.com/t3xsource/SOURCE",
+      "distribution": { "kind": "official-release", "label": "GitHub Releases", "url": "https://github.com/t3xsource/SOURCE/releases/latest" },
+      "collections": ["developer-toolbox"]
     }
   ]
 }

@@ -232,10 +232,13 @@ const fr: Dictionary = {
     verified: 'Vérifié',
     unverified: 'Non vérifié',
     flagged: 'Signalé',
+    source: 'Vous avez trouvé l’œuf',
     verifiedDesc:
       'SOURCE reconnaît ce projet comme l’éditeur d’origine. Le dépôt et la source de la version ont été contrôlés.',
     unverifiedDesc: 'SOURCE n’a pas examiné individuellement la provenance de ce projet.',
     flaggedDesc: 'La source a été signalée. Lisez les notes avant tout téléchargement.',
+    sourceDesc:
+      'Cette fiche, c’est SOURCE qui se regarde dans le miroir. Elle est là pour la blague — mais l’entrée reste réelle : même dépôt, mêmes versions.',
     securityNote:
       'Une analyse sans détection ne prouve jamais qu’un fichier est totalement sûr. Vérifiez toujours les empreintes et installez depuis des sources de confiance.',
     official: 'Officiel',
@@ -596,9 +599,11 @@ const fr: Dictionary = {
     verified: 'Vérifié',
     unverified: 'Non vérifié',
     flagged: 'Signalé',
+    source: 'SOURCE lui-même',
     verifiedLong: 'Source vérifiée',
     unverifiedLong: 'Non vérifié individuellement',
-    flaggedLong: 'Signalé pour examen'
+    flaggedLong: 'Signalé pour examen',
+    sourceLong: 'Ceci est SOURCE'
   },
 
   platforms: {

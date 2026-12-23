@@ -677,6 +677,13 @@ a {
   gap: 16px;
   position: sticky;
   top: 0;
+  min-width: 0;
+}
+
+/* Long machine names, digests and URLs must never push the layout sideways. */
+.detail-side .mono,
+.detail-side .kv dd {
+  overflow-wrap: anywhere;
 }
 
 /* ---------------- settings layout ---------------- */
@@ -992,6 +999,13 @@ a {
   color: #fca5a5;
   background: rgba(248, 113, 113, 0.13);
   border-color: rgba(248, 113, 113, 0.3);
+}
+
+.badge.source {
+  color: var(--violet-bright);
+  background: linear-gradient(120deg, rgba(124, 92, 255, 0.22), rgba(124, 92, 255, 0.05));
+  border-color: rgba(124, 92, 255, 0.42);
+  box-shadow: 0 6px 18px -14px var(--violet-glow);
 }
 
 .badge.unofficial {
@@ -1620,6 +1634,13 @@ a {
   border-color: rgba(52, 211, 153, 0.26);
 }
 
+/* Easter egg: the catalogue entry SOURCE keeps for itself. */
+.notice.easter {
+  color: #ddd3ff;
+  background: linear-gradient(120deg, rgba(124, 92, 255, 0.15), rgba(124, 92, 255, 0.04));
+  border-color: rgba(124, 92, 255, 0.36);
+}
+
 .notice svg {
   flex: none;
   margin-top: 2px;
@@ -1842,6 +1863,7 @@ a {
   color: var(--text-muted);
   user-select: text;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .gallery {

@@ -229,10 +229,13 @@ const en = {
     verified: 'Verified',
     unverified: 'Unverified',
     flagged: 'Flagged',
+    source: 'You found the egg',
     verifiedDesc:
       'SOURCE recognises this project as the original publisher. The repository and release source have been checked.',
     unverifiedDesc: 'SOURCE has not individually reviewed the provenance of this project.',
     flaggedDesc: 'Source has been flagged. Read the notes before downloading anything.',
+    sourceDesc:
+      'This listing is SOURCE, pointing at itself. It is here as a quiet joke — the entry is still real: same repository, same releases.',
     securityNote:
       'A clean scan is never proof that a file is completely safe. Always check hashes and install from sources you trust.',
     official: 'Official',
@@ -585,9 +588,11 @@ const en = {
     verified: 'Verified',
     unverified: 'Unverified',
     flagged: 'Flagged',
+    source: 'SOURCE itself',
     verifiedLong: 'Verified source',
     unverifiedLong: 'Not individually verified',
-    flaggedLong: 'Flagged for review'
+    flaggedLong: 'Flagged for review',
+    sourceLong: 'This is SOURCE'
   },
 
   platforms: {

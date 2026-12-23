@@ -3,6 +3,7 @@ import { github, GitHubError, extractExcerpt } from './github'
 import { JsonStore } from '../storage/json-store'
 import { secretStore } from '../storage/secrets'
 import { COLLECTIONS } from '@shared/categories'
+import { SOURCE_REPO } from '@shared/types'
 import type {
   AdminState,
   CatalogPage,
@@ -183,7 +184,7 @@ function seedSoftware(entry: SeedEntry): Software {
       unofficial: entry.distribution.unofficial ?? false,
       note: entry.distribution.note ?? null
     },
-    verification: entry.verification,
+    verification: entry.fullName === SOURCE_REPO ? 'source' : entry.verification,
     verificationNote: null,
     lastCheckedAt: null,
     latestRelease: null,
@@ -227,7 +228,7 @@ function repoSoftware(repo: RepositoryInfo, cache: CatalogCacheFile, seed?: Seed
           unofficial: false,
           note: null
         },
-    verification: seed?.verification ?? 'unverified',
+    verification: repo.fullName === SOURCE_REPO ? 'source' : (seed?.verification ?? 'unverified'),
     verificationNote: seed
       ? null
       : 'Discovered through live GitHub search. Provenance has not been individually reviewed yet.',
@@ -672,7 +673,7 @@ class CatalogService {
 
   private async runGitHubSearch(query: string, perPage: number): Promise<string[]> {
     try {
-      const repos = await github.searchRepos(query, { perPage, sort: 'stars' })
+      const repos = await github.searchRepos(query, { perPage })
       const file = this.cacheFile()
       for (const repo of repos) {
         file.repos[repo.fullName] = repo

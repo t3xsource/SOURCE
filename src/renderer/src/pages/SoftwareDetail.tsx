@@ -12,6 +12,7 @@ import {
   Info,
   Package,
   ShieldCheck,
+  Sparkles,
   Star
 } from 'lucide-react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -158,7 +159,10 @@ export function SoftwareDetail() {
   }
 
   const requestDownload = (asset: ReleaseAsset) => {
-    if (software.verification !== 'verified' && settings?.security.confirmUnverifiedDownloads) {
+    const needsConfirmation =
+      (software.verification === 'unverified' || software.verification === 'flagged') &&
+      Boolean(settings?.security.confirmUnverifiedDownloads)
+    if (needsConfirmation) {
       setPendingAsset(asset)
       return
     }
@@ -254,6 +258,16 @@ export function SoftwareDetail() {
         </div>
       ) : null}
 
+      {software.verification === 'source' ? (
+        <div className="notice easter" style={{ marginTop: 16 }}>
+          <Sparkles size={15} />
+          <div>
+            <strong>{t('detail.source')}</strong>
+            <div style={{ marginTop: 4 }}>{t('detail.sourceDesc')}</div>
+          </div>
+        </div>
+      ) : null}
+
       {!software.official ? (
         <div className="notice warn" style={{ marginTop: 12 }}>
           <Info size={15} />
@@ -327,12 +341,12 @@ export function SoftwareDetail() {
 
         <aside className="detail-side">
           <div className="glass" style={{ padding: 20 }}>
-            <div className="hstack between" style={{ marginBottom: 14 }}>
+            <div className="hstack between gap-8 wrap" style={{ marginBottom: 14 }}>
               <span className="badge violet">
                 <Download size={11} />
                 {t('detail.downloadOptions')}
               </span>
-              {release ? <span className="faint mono">{displayVersion(release.tag)}</span> : null}
+              {release ? <span className="faint mono" style={{ minWidth: 0 }}>{displayVersion(release.tag)}</span> : null}
             </div>
 
             {activeDownload ? (
@@ -401,8 +415,8 @@ export function SoftwareDetail() {
                   const busy = item?.status === 'downloading' || item?.status === 'queued'
                   return (
                     <div key={asset.url} className="panel" style={{ padding: 12 }}>
-                      <div className="hstack between gap-8" style={{ alignItems: 'flex-start' }}>
-                        <div style={{ minWidth: 0 }}>
+                      <div className="hstack between gap-8 wrap" style={{ alignItems: 'flex-start' }}>
+                        <div style={{ minWidth: 0, flex: 1 }}>
                           <div className="mono" style={{ fontSize: 12.5 }}>
                             {asset.name}
                           </div>
@@ -459,15 +473,15 @@ export function SoftwareDetail() {
 
             {sourceUrl && sourceName ? (
               <div style={{ marginTop: 14 }}>
-                <div className="hstack between" style={{ marginBottom: 8 }}>
+                <div className="hstack between gap-8 wrap" style={{ marginBottom: 8 }}>
                   <span className="field-label">{t('detail.sourceCode')}</span>
                   <span className="faint mono" style={{ fontSize: 11 }}>
                     .zip
                   </span>
                 </div>
                 <div className="panel" style={{ padding: 12 }}>
-                  <div className="hstack between gap-8" style={{ alignItems: 'flex-start' }}>
-                    <div style={{ minWidth: 0 }}>
+                  <div className="hstack between gap-8 wrap" style={{ alignItems: 'flex-start' }}>
+                    <div style={{ minWidth: 0, flex: 1 }}>
                       <div className="mono" style={{ fontSize: 12.5, overflowWrap: 'anywhere' }}>
                         {sourceName}
                       </div>
@@ -554,7 +568,9 @@ export function SoftwareDetail() {
                 ? t('detail.verifiedDesc')
                 : software.verification === 'flagged'
                   ? software.verificationNote ?? t('detail.flaggedDesc')
-                  : t('detail.unverifiedDesc')}
+                  : software.verification === 'source'
+                    ? t('detail.sourceDesc')
+                    : t('detail.unverifiedDesc')}
             </p>
 
             <div className="divider" />

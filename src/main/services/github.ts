@@ -222,8 +222,12 @@ class GitHubClient {
 
   async searchRepos(query: string, options: { perPage?: number; sort?: string } = {}): Promise<RepositoryInfo[]> {
     const perPage = Math.min(options.perPage ?? 24, 50)
-    const sort = options.sort ?? 'stars'
-    const path = `/search/repositories?q=${encodeURIComponent(query)}&sort=${sort}&order=desc&per_page=${perPage}`
+    // Omitting `sort` lets GitHub rank by best match. Forcing `sort=stars` on a
+    // loose text query does not rank by relevance but by popularity, which is
+    // how a search for "remotion" ends up full of unrelated mega-repositories.
+    const ranking =
+      options.sort && options.sort !== 'best-match' ? `&sort=${options.sort}&order=desc` : ''
+    const path = `/search/repositories?q=${encodeURIComponent(query)}&per_page=${perPage}${ranking}`
     const result = await this.request<{ items: GitHubApiRepo[] }>(path, 5 * 60 * 1000)
     return result.items.map(mapRepo)
   }

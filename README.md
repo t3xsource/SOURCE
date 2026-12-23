@@ -16,7 +16,10 @@ answer natural-language questions about software using a local or cloud AI model
 - **Discover** — a curated home feed with featured software, categories and collections.
 - **Trending** — the most active projects, ranked from live GitHub data.
 - **Search** — instant search across the catalogue and, once a GitHub token is configured,
-  across GitHub itself.
+  across GitHub itself. It is tuned for **keywords, not for names**: describing what you want
+  ("video editor", "clipboard manager") returns far better results than typing a single
+  project name. GitHub's text search is token-based and ranked by relevance, so an exact name
+  can end up below large repositories that only partially match.
 - **AI Finder** — ask for software in plain language, in English or French. The Finder builds
   a candidate pool from the catalogue and a live GitHub search, then asks your model to pick
   and describe what genuinely fits. When nothing fits, it widens the search before answering
@@ -179,7 +182,7 @@ of `CSC_LINK`.
 
 ## Repository
 
-Source code lives at <https://github.com/dav5408d-glitch/SOURCE>. The `repository`,
+Source code lives at <https://github.com/t3xsource/SOURCE>. The `repository`,
 `homepage` and `bugs` fields in `package.json` point there; update them if the repository is
 hosted elsewhere.
 
