@@ -149,6 +149,23 @@ warning and is strongly recommended before any public release. There are three r
 | **OV certificate** (SSL.com, Sectigo, Certum) | ~$100–300 / year | Standard organisation validation. SmartScreen reputation builds up over time. Issued as a `.pfx` or on a hardware token. |
 | **EV certificate** | ~$300–500 / year | Extended validation. Instant SmartScreen reputation, but the key is on a USB hardware token, which complicates CI. For an open-source project, **SignPath.io** offers free EV signing. |
 
+### Free options
+
+Two options are genuinely free, but both require SOURCE to be public, open-source and reasonably
+mature:
+
+- **Certum Open Source Code Signing** — Certum issues a free OV code-signing certificate to open
+  source projects (valid one year, renewable). You apply with the public repository.
+- **SignPath.io** — free EV code signing for open-source projects under the SignPath Foundation,
+  integrated with CI. This solves the hardware-token problem since SignPath holds the key.
+
+What is **not** a real solution:
+
+- A **self-signed certificate** is free, but Windows does not trust it, so SmartScreen still
+  warns — it only helps for internal distribution where you install the root certificate yourself.
+- Shipping **unsigned** is free and the application still works; users simply see the
+  "Unknown publisher" warning. That is the current state.
+
 Once a certificate is available, electron-builder picks it up from environment variables — set
 them in a local, uncommitted `.env` or in your CI secrets, and never commit them:
 
