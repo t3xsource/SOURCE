@@ -112,24 +112,53 @@ hand-written CSS design system.
 | `npm run dev`         | Run the app in development with hot reload         |
 | `npm run build`       | Compile main, preload and renderer into `out/`     |
 | `npm run typecheck`   | Type-check the Node and web projects               |
+| `npm test`            | Run the unit tests once (Vitest)                   |
+| `npm run test:watch`  | Run the unit tests in watch mode                   |
 | `npm run icons`       | Regenerate the application icons                   |
 | `npm run dist`        | Build the NSIS installer                           |
 | `npm run dist:portable` | Build the portable executable                    |
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push to `main` and on pull requests: it installs
+dependencies with `npm ci`, then runs `typecheck`, `test` and `build` on Windows.
+
+## Releasing
+
+`.github/workflows/release.yml` triggers on a version tag. To publish a release:
+
+```bash
+npm version patch        # or minor / major — bumps package.json and creates the tag
+git push --follow-tags
+```
+
+The workflow type-checks, tests and builds the installer, then uploads the artifacts to a
+GitHub Release using the `publish` provider configured in `electron-builder.yml`. It relies on
+the automatically provided `GITHUB_TOKEN`, so no extra secret is needed.
+
 ## Code signing
 
-Code signing is **not configured**. The build prints
-`no code signing certificate configured, signing is skipped`, and Windows will show
-"Unknown publisher" plus a SmartScreen prompt when users install SOURCE.
+Code signing is **not configured**, so the build prints
+`no code signing certificate configured, signing is skipped`, and Windows shows
+"Unknown publisher" plus a SmartScreen prompt when users install SOURCE. Signing removes that
+warning and is strongly recommended before any public release. There are three realistic routes:
 
-Signing requires a code-signing certificate (an OV or EV certificate from a certificate
-authority). Once you have one, set these in a local environment file — never commit them — and
-electron-builder will pick them up automatically:
+| Option | Cost | Notes |
+| --- | --- | --- |
+| **Azure Trusted Signing** | ~$10 / month | Cheapest option. Requires a registered organisation (or individual) with a few years of verifiable history. Keys live in Azure; nothing to store locally. |
+| **OV certificate** (SSL.com, Sectigo, Certum) | ~$100–300 / year | Standard organisation validation. SmartScreen reputation builds up over time. Issued as a `.pfx` or on a hardware token. |
+| **EV certificate** | ~$300–500 / year | Extended validation. Instant SmartScreen reputation, but the key is on a USB hardware token, which complicates CI. For an open-source project, **SignPath.io** offers free EV signing. |
 
-```
-CSC_LINK=<path to the .pfx, or its base64>
+Once a certificate is available, electron-builder picks it up from environment variables — set
+them in a local, uncommitted `.env` or in your CI secrets, and never commit them:
+
+```bash
+CSC_LINK=<path to the .pfx, or its base64>       # for a file-based certificate
 CSC_KEY_PASSWORD=<certificate password>
 ```
+
+For Azure Trusted Signing or SignPath, follow `electron-builder`'s `sign` configuration instead
+of `CSC_LINK`.
 
 ## Repository
 

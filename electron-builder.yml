@@ -38,4 +38,8 @@ nsis:
 portable:
   artifactName: ${productName}-Portable-${version}.${ext}
 
-publish: null
+publish:
+  provider: github
+  owner: dav5408d-glitch
+  repo: source
+  releaseType: release
