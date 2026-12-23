@@ -20,6 +20,6 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - name: Build and publish to GitHub Releases
-        run: npm run dist -- --publish always
+        run: npm run release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

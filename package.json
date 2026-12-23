@@ -28,8 +28,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "icons": "node scripts/generate-icons.mjs",
-    "dist": "npm run build && electron-builder --win",
-    "dist:portable": "npm run build && electron-builder --win portable"
+    "dist": "npm run build && electron-builder --win --publish never",
+    "dist:portable": "npm run build && electron-builder --win portable --publish never",
+    "release": "npm run build && electron-builder --win --publish always"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
