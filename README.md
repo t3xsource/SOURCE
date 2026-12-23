@@ -179,7 +179,7 @@ of `CSC_LINK`.
 
 ## Repository
 
-Source code lives at <https://github.com/dav5408d-glitch/source>. The `repository`,
+Source code lives at <https://github.com/dav5408d-glitch/SOURCE>. The `repository`,
 `homepage` and `bugs` fields in `package.json` point there; update them if the repository is
 hosted elsewhere.
 

@@ -11,11 +11,11 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/dav5408d-glitch/source.git"
+    "url": "https://github.com/dav5408d-glitch/SOURCE.git"
   },
-  "homepage": "https://github.com/dav5408d-glitch/source",
+  "homepage": "https://github.com/dav5408d-glitch/SOURCE",
   "bugs": {
-    "url": "https://github.com/dav5408d-glitch/source/issues"
+    "url": "https://github.com/dav5408d-glitch/SOURCE/issues"
   },
   "main": "./out/main/index.js",
   "scripts": {
